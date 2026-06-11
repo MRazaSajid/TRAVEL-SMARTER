@@ -1,0 +1,1039 @@
+:root {
+    --primary: #2D86C9;
+    --secondary: #FF7A59;
+    --dark: #212529;
+    --light: #f8f9fa;
+}
+
+body {
+    background-color: black;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+.navbar,
+.footer {
+    background-color: #90ee90 !important;
+    /* lightgreen */
+    color: black !important;
+}
+
+.navbar-brand img {
+    height: 40px;
+}
+
+/* Navbar link styles */
+.navbar-nav .nav-link {
+    color: black !important;
+    font-weight: normal;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transform: scale(1.05);
+}
+
+/* Footer link styles */
+.footer a {
+    color: black !important;
+    font-weight: normal;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    transform: scale(1.05);
+}
+
+/* Login/Signup button */
+#authButton {
+    background-color: black;
+    border: none;
+    transition: all 0.3s ease;
+    color: white;
+    /* Ensures text color is white for 'Logout' */
+}
+
+#authButton:hover {
+    transform: scale(1.1);
+}
+
+.card {
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    height: 100%;
+}
+
+/* Card improvements */
+.card:hover {
+    transform: scale(1.03) translateY(-5px);
+    box-shadow: 0 10px 40px rgba(255, 255, 255, 0.7);
+    z-index: 10;
+}
+
+
+.section-title {
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+.section-title::after {
+    /* content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--primary); */
+    display: none;
+}
+
+.partner-logo {
+    height: 60px;
+    filter: grayscale(100%);
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+.partner-logo:hover {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background-color: #1c6da9;
+    border-color: #1c6da9;
+}
+
+/* Custom styles for the user's requests */
+.navbar-nav {
+    margin: 0 auto;
+}
+
+/* New form styling */
+.form-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1060;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.form-container.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.form-card {
+    background-color: #212529;
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #90ee90;
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    position: relative;
+}
+
+.form-card .btn-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    opacity: 1;
+    transition: transform 0.2s ease;
+}
+
+.form-card .btn-close:hover {
+    transform: rotate(90deg);
+}
+
+.form-card h5,
+.form-card label {
+    color: #90ee90;
+}
+
+.form-card input.form-control {
+    background-color: #343a40;
+    border: 1px solid #90ee90;
+    color: white;
+}
+
+.form-card input.form-control:focus {
+    box-shadow: 0 0 5px #90ee90;
+    border-color: #90ee90;
+}
+
+.form-card .nav-pills .nav-link {
+    color: white;
+    border: 1px solid #90ee90;
+    border-radius: 50px;
+    transition: background-color 0.3s ease;
+}
+
+.form-card .nav-pills .nav-link.active {
+    background-color: #90ee90;
+    color: black;
+    font-weight: bold;
+}
+
+.form-card .btn-primary {
+    background-color: #90ee90;
+    border: none;
+    color: black;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.form-card .btn-primary:hover {
+    background-color: #72c572;
+    transform: scale(1.02);
+}
+
+.btn-social {
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    transition: transform 0.2s ease;
+}
+
+.btn-social:hover {
+    transform: translateY(-2px);
+}
+
+.btn-google {
+    background-color: #dd4b39;
+}
+
+.btn-apple {
+    background-color: #000;
+}
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #90ee90;
+    color: black;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1050;
+    display: none;
+    max-width: 300px;
+    transition: opacity 0.3s ease;
+}
+
+/* New styles for social media icons */
+.social-icons a i {
+    transition: transform 0.3s ease, color 0.3s ease;
+    font-weight: normal;
+    /* Reset to normal weight */
+}
+
+.social-icons a:hover i {
+    transform: scale(1.2);
+    font-weight: bold;
+    /* Make the icon bolder on hover */
+}
+
+.social-icons a:hover .fa-facebook-f {
+    color: #3b5998 !important;
+}
+
+.social-icons a:hover .fa-instagram {
+    color: #c13584 !important;
+}
+
+.social-icons a:hover .fa-twitter {
+    color: #1da1f2 !important;
+}
+
+.social-icons a:hover .fa-discord {
+    color: #5865f2 !important;
+}
+
+/* New styles for the requested change */
+.footer .logo-text {
+    color: white !important;
+    font-style: italic;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    transition: all 3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.footer .logo-text:hover {
+    transform: scale(1.1);
+    color: black !important;
+}
+
+/* Search and Filter Styles */
+.search-container {
+    background-color: #212529;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 40px;
+    box-shadow: 0 5px 15px rgba(144, 238, 144, 0.2);
+}
+
+.search-input-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.search-input {
+    background-color: #343a40;
+    border: 2px solid #90ee90;
+    color: white;
+    border-radius: 50px;
+    padding: 15px 50px 15px 20px;
+    width: 100%;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(144, 238, 144, 0.5);
+    border-color: #90ee90;
+    color: white;
+}
+
+.search-input::placeholder {
+    color: #adb5bd;
+}
+
+.search-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #90ee90;
+    font-size: 18px;
+}
+
+.filter-controls {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.category-dropdown,
+.sort-dropdown {
+    background-color: #343a40;
+    border: 2px solid #90ee90;
+    color: white;
+    border-radius: 25px;
+    padding: 8px 15px;
+    min-width: 150px;
+    transition: all 0.3s ease;
+}
+
+.category-dropdown:focus,
+.sort-dropdown:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(144, 238, 144, 0.5);
+    color: white;
+}
+
+.category-dropdown option,
+.sort-dropdown option {
+    background-color: #343a40;
+    color: white;
+}
+
+.clear-filters {
+    background-color: #90ee90;
+    color: black;
+    border: none;
+    border-radius: 25px;
+    padding: 8px 20px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.clear-filters:hover {
+    background-color: #72c572;
+    transform: scale(1.05);
+}
+
+.no-results {
+    text-align: center;
+    padding: 50px 20px;
+    color: #adb5bd;
+    font-size: 18px;
+}
+
+.results-count {
+    color: #90ee90;
+    font-size: 14px;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* New style for hidden cards */
+.card-hidden {
+    display: none;
+}
+
+/* Styles for the Uiverse card */
+.uiverse-card {
+    width: 300px;
+    height: 200px;
+    background: #243137;
+    position: relative;
+    display: grid;
+    place-content: center;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: all 0.5s ease-in-out;
+    margin: 0 auto;
+}
+
+#logo-main,
+#logo-second {
+    height: 100%;
+}
+
+#logo-main {
+    fill: #bd9f67;
+}
+
+#logo-second {
+    padding-bottom: 10px;
+    fill: none;
+    stroke: #bd9f67;
+    stroke-width: 1px;
+}
+
+.border {
+    position: absolute;
+    inset: 0px;
+    border: 2px solid #bd9f67;
+    opacity: 0;
+    transform: rotate(10deg);
+    transition: all 0.5s ease-in-out;
+}
+
+.bottom-text {
+    position: absolute;
+    left: 50%;
+    bottom: 13px;
+    transform: translateX(-50%);
+    font-size: 6px;
+    text-transform: uppercase;
+    padding: 0px 5px 0px 8px;
+    color: #bd9f67;
+    background: #243137;
+    opacity: 0;
+    letter-spacing: 7px;
+    transition: all 0.5s ease-in-out;
+}
+
+.content {
+    transition: all 0.5s ease-in-out;
+}
+
+.content .logo {
+    height: 35px;
+    position: relative;
+    width: 33px;
+    overflow: hidden;
+    transition: all 1s ease-in-out;
+}
+
+.content .logo .logo1 {
+    height: 33px;
+    position: absolute;
+    left: 0;
+}
+
+.content .logo .logo2 {
+    height: 33px;
+    position: absolute;
+    left: 33px;
+}
+
+.content .logo .trail {
+    position: absolute;
+    right: 0;
+    height: 100%;
+    width: 100%;
+    opacity: 0;
+}
+
+.content .logo-bottom-text {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: 30px;
+    color: #bd9f67;
+    padding-left: 8px;
+    font-size: 11px;
+    opacity: 0;
+    letter-spacing: none;
+    transition: all 0.5s ease-in-out 0.5s;
+}
+
+.uiverse-card:hover {
+    border-radius: 0;
+    transform: scale(1.1);
+}
+
+.uiverse-card:hover .logo {
+    width: 134px;
+    animation: opacity 1s ease-in-out;
+}
+
+.uiverse-card:hover .border {
+    inset: 15px;
+    opacity: 1;
+    transform: rotate(0);
+}
+
+.uiverse-card:hover .bottom-text {
+    letter-spacing: 3px;
+    opacity: 1;
+    transform: translateX(-50%);
+}
+
+.uiverse-card:hover .content .logo-bottom-text {
+    opacity: 1;
+    letter-spacing: 9.5px;
+}
+
+.uiverse-card:hover .trail {
+    animation: trail 1s ease-in-out;
+}
+
+@keyframes opacity {
+    0% {
+        border-right: 1px solid transparent;
+    }
+
+    10% {
+        border-right: 1px solid #bd9f67;
+    }
+
+    80% {
+        border-right: 1px solid #bd9f67;
+    }
+
+    100% {
+        border-right: 1px solid transparent;
+    }
+}
+
+@keyframes trail {
+    0% {
+        background: linear-gradient(90deg, rgba(189, 159, 103, 0) 90%, rgb(189, 159, 103) 100%);
+        opacity: 0;
+    }
+
+    30% {
+        background: linear-gradient(90deg, rgba(189, 159, 103, 0) 70%, rgb(189, 159, 103) 100%);
+        opacity: 1;
+    }
+
+    70% {
+        background: linear-gradient(90deg, rgba(189, 159, 103, 0) 70%, rgb(189, 159, 103) 100%);
+        opacity: 1;
+    }
+
+    95% {
+        background: linear-gradient(90deg, rgba(189, 159, 103, 0) 90%, rgb(189, 159, 103) 100%);
+        opacity: 0;
+    }
+}
+
+/* Travel Smarter heading style */
+.travel-smarter-heading {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: #90ee90;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Uiverse-inspired custom button */
+.custom-btn {
+    padding: 17px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: 0;
+    background-color: white;
+    box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-size: 15px;
+    transition: all 0.5s ease;
+}
+
+.custom-btn:hover {
+    letter-spacing: 3px;
+    background-color: hsl(264, 4%, 28%);
+    color: #fff;
+    box-shadow: rgb(5, 0, 14) 0px 7px 29px 0px;
+}
+
+.custom-btn:active {
+    letter-spacing: 3px;
+    background-color: #90ee90;
+    color: #fff;
+    box-shadow: rgb(0, 0, 0) 0px 0px 0px 0px;
+    transform: translateY(10px);
+    transition: 100ms;
+}
+
+
+
+.section-title {
+    position: relative;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    color: #90ee90;
+    font-weight: 600;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: var(--primary);
+}
+
+.custom-btn {
+    padding: 17px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    border: 0;
+    background-color: white;
+    box-shadow: rgb(0 0 0 / 5%) 0 0 8px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-size: 15px;
+    transition: all 0.5s ease;
+    text-decoration: none;
+    display: inline-block;
+    color: black;
+}
+
+.custom-btn:hover {
+    letter-spacing: 3px;
+    background-color: hsl(264, 4%, 28%);
+    color: #fff;
+    box-shadow: rgb(5, 0, 14) 0px 7px 29px 0px;
+    text-decoration: none;
+}
+
+.custom-btn:active {
+    letter-spacing: 3px;
+    background-color: #90ee90;
+    color: #fff;
+    box-shadow: rgb(0, 0, 0) 0px 0px 0px 0px;
+    transform: translateY(10px);
+    transition: 100ms;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #2D86C9, #90ee90);
+    padding: 80px 0;
+    color: white;
+    text-align: center;
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.hero-section p {
+    font-size: 1.3rem;
+    opacity: 0.9;
+}
+
+.contact-card {
+    background-color: #212529;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(144, 238, 144, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(144, 238, 144, 0.3);
+}
+
+.contact-icon {
+    font-size: 3rem;
+    color: #90ee90;
+    margin-bottom: 20px;
+}
+
+.contact-form {
+    background-color: #212529;
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 5px 15px rgba(144, 238, 144, 0.2);
+}
+
+.form-control {
+    background-color: #343a40;
+    border: 2px solid #90ee90;
+    color: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(144, 238, 144, 0.5);
+    border-color: #90ee90;
+    color: white;
+    background-color: #343a40;
+}
+
+.form-control::placeholder {
+    color: #adb5bd;
+}
+
+.form-label {
+    color: #90ee90;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.map-container {
+    background-color: #212529;
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(144, 238, 144, 0.2);
+}
+
+.map-placeholder {
+    height: 300px;
+    background: linear-gradient(135deg, #2D86C9, #90ee90);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.footer .logo-text {
+    color: white !important;
+    font-style: italic;
+    font-weight: bold;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    transition: all 3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.footer .logo-text:hover {
+    transform: scale(1.1);
+    color: black !important;
+}
+
+.social-icons a i {
+    transition: transform 0.3s ease, color 0.3s ease;
+    font-weight: normal;
+}
+
+.social-icons a:hover i {
+    transform: scale(1.2);
+    font-weight: bold;
+}
+
+.social-icons a:hover .fa-facebook-f {
+    color: #3b5998 !important;
+}
+
+.social-icons a:hover .fa-instagram {
+    color: #c13584 !important;
+}
+
+.social-icons a:hover .fa-twitter {
+    color: #1da1f2 !important;
+}
+
+.social-icons a:hover .fa-discord {
+    color: #5865f2 !important;
+}
+
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #90ee90;
+    color: black;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1050;
+    display: none;
+    max-width: 300px;
+    transition: opacity 0.3s ease;
+}
+
+.form-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1060;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.form-container.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.form-card {
+    background-color: #212529;
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #90ee90;
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    position: relative;
+}
+
+.form-card .btn-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    opacity: 1;
+    transition: transform 0.2s ease;
+}
+
+.form-card .btn-close:hover {
+    transform: rotate(90deg);
+}
+
+.form-card h5,
+.form-card label {
+    color: #90ee90;
+}
+
+.form-card input.form-control {
+    background-color: #343a40;
+    border: 1px solid #90ee90;
+    color: white;
+}
+
+.form-card input.form-control:focus {
+    box-shadow: 0 0 5px #90ee90;
+    border-color: #90ee90;
+}
+
+.form-card .nav-pills .nav-link {
+    color: white;
+    border: 1px solid #90ee90;
+    border-radius: 50px;
+    transition: background-color 0.3s ease;
+}
+
+.form-card .nav-pills .nav-link.active {
+    background-color: #90ee90;
+    color: black;
+    font-weight: bold;
+}
+
+.form-card .btn-primary {
+    background-color: #90ee90;
+    border: none;
+    color: black;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.form-card .btn-primary:hover {
+    background-color: #72c572;
+    transform: scale(1.02);
+}
+
+.btn-social {
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    transition: transform 0.2s ease;
+}
+
+.btn-social:hover {
+    transform: translateY(-2px);
+}
+
+.btn-google {
+    background-color: #dd4b39;
+}
+
+.btn-apple {
+    background-color: #000;
+}
+
+.office-hours {
+    background-color: #1a1a1a;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.office-hours h5 {
+    color: #90ee90;
+    margin-bottom: 15px;
+}
+
+.hours-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #343a40;
+}
+
+.hours-item:last-child {
+    border-bottom: none;
+}
+
+.success-message {
+    background-color: #90ee90;
+    color: black;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    display: none;
+    font-weight: bold;
+}
+
+
+/* Premium card — theme-matching, responsive */
+.premium-card-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 28px 16px;
+}
+
+.premium-card {
+    background: linear-gradient(135deg, rgba(144, 238, 144, 0.08), rgba(33, 37, 41, 0.9));
+    border: 1px solid rgba(144, 238, 144, 0.25);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+    border-radius: 14px;
+    padding: 26px;
+    max-width: 980px;
+    width: 100%;
+    color: #f8f9fa;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    backdrop-filter: blur(4px);
+}
+
+.premium-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* Heading */
+.premium-title {
+    margin: 0 0 10px 0;
+    color: #90ee90;
+    /* theme green */
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Paragraph */
+.premium-text {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.92);
+    line-height: 1.6;
+    font-size: 1rem;
+    font-weight: 400;
+    text-align: left;
+    max-width: 100%;
+    hyphens: auto;
+}
+
+/* Smaller screens */
+@media (max-width: 768px) {
+    .premium-card {
+        padding: 20px;
+    }
+
+    .premium-title {
+        font-size: 1.25rem;
+    }
+
+    .premium-text {
+        font-size: 0.98rem;
+    }
+}

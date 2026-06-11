@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Master - Your Ultimate Travel Partner</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+
+  <body>
+    <div class="notification" id="successNotification">
+      <span id="notificationMessage"></span>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top shadow">
+      <div class="container">
+        <a class="navbar-brand" href="#"
+          ><img src="images/logo.png" alt="Travel Master Logo"
+        /></a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#trips">Trips</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#hotels">Hotels</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#transport">Transport</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#flights">Flights</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#packages">Special Packages</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact us</a>
+            </li>
+          </ul>
+          <div class="d-flex">
+            <button class="btn" id="authButton">
+              <i class="fas fa-user-plus" style="color: #fff"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="form-container" id="authFormContainer">
+      <div class="form-card">
+        <button class="btn-close" id="closeFormButton">&times;</button>
+        <h5 class="text-center">Login to Your Account</h5>
+        <ul
+          class="nav nav-pills nav-justified my-3"
+          id="authTab"
+          role="tablist"
+        >
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="login-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#login"
+              type="button"
+            >
+              <i class="fas fa-sign-in-alt"></i>
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="signup-tab"
+              data-bs-toggle="pill"
+              data-bs-target="#signup"
+              type="button"
+            >
+              <i class="fas fa-user-plus"></i>
+            </button>
+          </li>
+        </ul>
+        <div class="tab-content" id="authTabContent">
+          <div class="tab-pane fade show active" id="login">
+            <form id="loginForm">
+              <div class="mb-3">
+                <label for="loginEmail" class="form-label">Email address</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="loginEmail"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="loginPassword" class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="loginPassword"
+                  required
+                />
+              </div>
+              <div class="mb-3 form-check">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  id="rememberMe"
+                />
+                <label class="form-check-label text-dark" for="rememberMe"
+                  >Remember me</label
+                >
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+          </div>
+          <div class="tab-pane fade" id="signup">
+            <form id="signupForm">
+              <div class="mb-3">
+                <label for="signupName" class="form-label">Full Name</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="signupName"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="signupEmail" class="form-label"
+                  >Email address</label
+                >
+                <input
+                  type="email"
+                  class="form-control"
+                  id="signupEmail"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="signupPassword" class="form-label">Password</label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="signupPassword"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="confirmPassword" class="form-label"
+                  >Confirm Password</label
+                >
+                <input
+                  type="password"
+                  class="form-control"
+                  id="confirmPassword"
+                  required
+                />
+              </div>
+              <div class="d-grid gap-2 my-3">
+                <button type="button" class="btn btn-lg btn-social btn-google">
+                  <i class="fab fa-google me-2"></i> Connect with Google
+                </button>
+                <button type="button" class="btn btn-lg btn-social btn-apple">
+                  <i class="fab fa-apple me-2"></i> Connect with Apple
+                </button>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 mt-2">
+                Sign Up
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Travel Smarter Section (replaces carousel) -->
+    <section id="home" class="py-5">
+      <div class="container">
+        <h2 class="travel-smarter-heading">TRAVEL SMARTER</h2>
+        <!-- Premium Card (paste under navbar / in place of the Travel Smarter card) -->
+        <section class="premium-card-wrapper">
+          <div class="premium-card">
+            <h3 class="premium-title">Our Exclusive Premium Travel Card</h3>
+            <p class="premium-text">
+              <i
+                >The TravelSmart Premium Card is an exclusive recognition
+                reserved for our most loyal and valued travellers — the guests
+                who repeatedly trust our agency to craft their journeys. Members
+                of this circle receive priority booking, dedicated concierge
+                support, tailored offers, and privileged access to seasonal
+                packages and private upgrades. This card is our promise of
+                elevated service: faster confirmations, personalized
+                recommendations, and round-the-clock assistance designed to
+                remove friction and amplify delight. It is not merely a benefit
+                — it is a handshake of trust for clients who chose us again and
+                again. Join the people who travel smarter, safer and with
+                style.</i
+              >
+            </p>
+          </div>
+        </section>
+
+        <div class="uiverse-card">
+          <div class="border"></div>
+          <div class="content">
+            <div class="logo">
+              <div class="logo1">
+                <svg
+                  viewBox="0 0 29.667 31.69"
+                  xmlns="http://www.w3.org/2000/svg"
+                  id="logo-main"
+                >
+                  <path
+                    transform="translate(0 0)"
+                    d="M12.827,1.628A1.561,1.561,0,0,1,14.31,0h2.964a1.561,1.561,0,0,1,1.483,1.628v11.9a9.252,9.252,0,0,1-2.432,6.852q-2.432,2.409-6.963,2.409T2.4,20.452Q0,18.094,0,13.669V1.628A1.561,1.561,0,0,1,1.483,0h2.98A1.561,1.561,0,0,1,5.947,1.628V13.191a5.635,5.635,0,0,0,.85,3.451,3.153,3.153,0,0,0,2.632,1.094,3.032,3.032,0,0,0,2.582-1.076,5.836,5.836,0,0,0,.816-3.486Z"
+                    data-name="Path 6"
+                    id="Path_6"
+                  ></path>
+                  <path
+                    transform="translate(-45.91 0)"
+                    d="M75.207,20.857a1.561,1.561,0,0,1-1.483,1.628h-2.98a1.561,1.561,0,0,1-1.483-1.628V1.628A1.561,1.561,0,0,1,70.743,0h2.98a1.561,1.561,0,0,1,1.483,1.628Z"
+                    data-name="Path 7"
+                    id="Path_7"
+                  ></path>
+                  <path
+                    transform="translate(0 -51.963)"
+                    d="M0,80.018A1.561,1.561,0,0,1,1.483,78.39h26.7a1.561,1.561,0,0,1,1.483,1.628v2.006a1.561,1.561,0,0,1-1.483,1.628H1.483A1.561,1.561,0,0,1,0,82.025Z"
+                    data-name="Path 8"
+                    id="Path_8"
+                  ></path>
+                </svg>
+              </div>
+              <div class="logo2">
+                <svg
+                  viewBox="0 0 101.014 23.535"
+                  xmlns="http://www.w3.org/2000/svg"
+                  id="logo-second"
+                >
+                  <g transform="translate(-1029.734 -528.273)">
+                    <path
+                      transform="translate(931.023 527.979)"
+                      d="M109.133,14.214l3.248-11.706A1.8,1.8,0,0,1,114.114,1.2h2.229a1.789,1.789,0,0,1,1.7,2.358L111.884,21.71a1.8,1.8,0,0,1-1.7,1.216h-3a1.8,1.8,0,0,1-1.7-1.216L99.317,3.554a1.789,1.789,0,0,1,1.7-2.358h2.229a1.8,1.8,0,0,1,1.734,1.312l3.248,11.706a.468.468,0,0,0,.9,0Z"
+                      data-name="Path 1"
+                      id="Path_1"
+                    ></path>
+                    <path
+                      transform="translate(888.72 528.773)"
+                      d="M173.783,22.535a10.77,10.77,0,0,1-7.831-2.933,10.387,10.387,0,0,1-3.021-7.813v-.562A13.067,13.067,0,0,1,164.2,5.372,9.315,9.315,0,0,1,167.81,1.4,10.176,10.176,0,0,1,173.136,0A9.105,9.105,0,0,1,180.2,2.812q2.576,2.812,2.577,7.973v.583a1.793,1.793,0,0,1-1.8,1.787H169.407a.466.466,0,0,0-.457.564,5.08,5.08,0,0,0,5.217,4.136A6.594,6.594,0,0,0,178.25,16.6a1.817,1.817,0,0,1,2.448.218l.557.620a1.771,1.771,0,0,1-.1,2.488,9.261,9.261,0,0,1-2.4,1.57,11.732,11.732,0,0,1-4.972,1.034ZM173.115,4.68A3.66,3.66,0,0,0,170.3,5.85,6.04,6.04,0,0,0,168.911,9.2h8.125V8.735a4.305,4.305,0,0,0-1.051-3,3.781,3.781,0,0,0-2.87-1.059Z"
+                      data-name="Path 2"
+                      id="Path_2"
+                    ></path>
+                    <path
+                      transform="translate(842.947 528.771)"
+                      d="M244.851,3.928a1.852,1.852,0,0,1-1.95,1.76c-.1,0-.2,0-.3,0a7.53,7.53,0,0,0-2.234.3,3.275,3.275,0,0,0-2.348,3.1V20.347a1.844,1.844,0,0,1-1.9,1.787h-2.366a1.844,1.844,0,0,1-1.9-1.787V1.751A1.391,1.391,0,0,1,233.294.4h3.043a1.4,1.4,0,0,1,1.428,1.265l.035.533a.282.282,0,0,0,.5.138A5.617,5.617,0,0,1,242.988,0h.031a1.832,1.832,0,0,1,1.864,1.813l-.032,2.114Z"
+                      data-name="Path 3"
+                      id="Path_3"
+                    ></path>
+                    <path
+                      transform="translate(814.555 528.773)"
+                      d="M287.2,16.127a1.869,1.869,0,0,0-1.061-1.677,12.11,12.11,0,0,0-3.406-1.095q-7.8-1.627-7.8-6.587a5.956,5.956,0,0,1,2.415-4.83A9.781,9.781,0,0,1,283.659,0a10.536,10.536,0,0,1,6.659,1.948,6.36,6.36,0,0,1,2.029,2.586,1.791,1.791,0,0,1-1.661,2.475h-2.291a1.754,1.754,0,0,1-1.624-1.137,2.7,2.7,0,0,0-.606-.922,3.435,3.435,0,0,0-2.526-.814,3.512,3.512,0,0,0-2.284.663,2.088,2.088,0,0,0-.808,1.687,1.786,1.786,0,0,0,.92,1.557,9.485,9.485,0,0,0,3.1,1.024,25.5,25.5,0,0,1,3.678.974q4.627,1.687,4.628,5.844a5.659,5.659,0,0,1-2.567,4.81,11.125,11.125,0,0,1-6.629,1.838,11.627,11.627,0,0,1-4.881-.974,8.173,8.173,0,0,1-3.345-2.671,6.843,6.843,0,0,1-.679-1.174,1.784,1.784,0,0,1,1.653-2.492h1.9a1.786,1.786,0,0,1,1.673,1.133,2.8,2.8,0,0,0,.925,1.237,4.587,4.587,0,0,0,2.87.824,4.251,4.251,0,0,0,2.536-.632,1.965,1.965,0,0,0,.859-1.657Z"
+                      data-name="Path 4"
+                      id="Path_4"
+                    ></path>
+                    <path
+                      transform="translate(772.607 528.773)"
+                      d="M348.648,22.535a10.77,10.77,0,0,1-7.832-2.933,10.386,10.386,0,0,1-3.021-7.813v-.562a13.067,13.067,0,0,1,1.273-5.854A9.314,9.314,0,0,1,342.676,1.4,10.174,10.174,0,0,1,348,0a9.1,9.1,0,0,1,7.063,2.812q2.576,2.812,2.577,7.973v.583a1.793,1.793,0,0,1-1.8,1.787H344.272a.467.467,0,0,0-.457.564,5.081,5.081,0,0,0,5.217,4.136,6.594,6.594,0,0,0,4.083-1.251,1.817,1.817,0,0,1,2.448.218l.557.620a1.771,1.771,0,0,1-.1,2.488,9.26,9.26,0,0,1-2.4,1.570,11.731,11.731,0,0,1-4.972,1.034ZM347.981,4.68a3.659,3.659,0,0,0-2.819,1.17A6.035,6.035,0,0,0,343.777,9.2H351.9V8.735a4.307,4.307,0,0,0-1.051-3,3.781,3.781,0,0,0-2.87-1.059Z"
+                      data-name="Path 5"
+                      id="Path_5"
+                    ></path>
+                  </g>
+                </svg>
+              </div>
+              <span class="trail"></span>
+            </div>
+            <span class="logo-bottom-text">travelmaster.com</span>
+          </div>
+          <span class="bottom-text">travel smarter</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="container mb-5">
+      <div class="search-container">
+        <h3 class="text-center mb-4" style="color: #90ee90">Search & Filter</h3>
+        <div class="search-input-wrapper">
+          <input
+            type="text"
+            class="search-input"
+            id="searchInput"
+            placeholder="Search for trips, hotels, transport, flights, or packages..."
+          />
+          <i class="fas fa-search search-icon"></i>
+        </div>
+        <div class="filter-controls">
+          <select class="category-dropdown" id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="trips">Pakistan Travel Trips</option>
+            <option value="hotels">Hotels</option>
+            <option value="transport">Cars & Transport</option>
+            <option value="flights">Flights</option>
+            <option value="packages">Special Packages</option>
+          </select>
+          <select class="sort-dropdown" id="sortFilter">
+            <option value="default">Sort by Default</option>
+            <option value="price-low">Price: Low to High</option>
+            <option value="price-high">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+            <option value="name-desc">Name: Z to A</option>
+          </select>
+          <button class="clear-filters" id="clearFilters">Clear All</button>
+        </div>
+        <div class="results-count" id="resultsCount"></div>
+      </div>
+    </section>
+
+    <section id="trips" class="container mb-5">
+      <h2 class="section-title">Pakistan Travel Trips</h2>
+      <div class="row g-4"></div>
+    </section>
+
+    <section id="hotels" class="container mb-5">
+      <h2 class="section-title">Hotels</h2>
+      <div class="row g-4"></div>
+    </section>
+
+    <section id="transport" class="container mb-5">
+      <h2 class="section-title">Cars & Transport</h2>
+      <div class="row g-4"></div>
+    </section>
+
+    <section id="flights" class="container mb-5">
+      <h2 class="section-title">Flights</h2>
+      <div class="row g-4"></div>
+    </section>
+
+    <section id="packages" class="container mb-5">
+      <h2 class="section-title">Special Packages</h2>
+      <div class="row g-4"></div>
+    </section>
+
+    <section class="container mb-5">
+      <h2 class="text-center mb-4">Our Partner Agencies</h2>
+      <div class="row justify-content-center align-items-center g-4">
+        <div class="col-6 col-md-3 text-center">
+          <img
+            src="images/bookin.png"
+            alt="Partner Agency"
+            class="partner-logo"
+          />
+        </div>
+        <div class="col-6 col-md-3 text-center">
+          <img
+            src="images/expedia.png"
+            alt="Partner Agency"
+            class="partner-logo"
+          />
+        </div>
+        <div class="col-6 col-md-3 text-center">
+          <img
+            src="images/fly scanner.png"
+            alt="Partner Agency"
+            class="partner-logo"
+          />
+        </div>
+        <div class="col-6 col-md-3 text-center">
+          <img
+            src="images/tripadvisor.png"
+            alt="Partner Agency"
+            class="partner-logo"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container">
+          <h1>Contact Travel Master</h1>
+          <p>We're here to help you plan your perfect journey</p>
+        </div>
+      </section>
+
+      <!-- Contact Information Section -->
+      <section class="container py-5">
+        <div class="row">
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="contact-card text-center">
+              <div class="contact-icon">
+                <i class="fas fa-phone"></i>
+              </div>
+              <h4>Call Us</h4>
+              <p class="mb-3">Get in touch with our travel experts</p>
+              <p><strong>+92 300 1234567</strong></p>
+              <p><strong>+92 21 1234567</strong></p>
+              <div class="office-hours">
+                <h5>Call Center Hours</h5>
+                <div class="hours-item">
+                  <span>Monday - Friday</span>
+                  <span>9:00 AM - 8:00 PM</span>
+                </div>
+                <div class="hours-item">
+                  <span>Saturday</span>
+                  <span>10:00 AM - 6:00 PM</span>
+                </div>
+                <div class="hours-item">
+                  <span>Sunday</span>
+                  <span>12:00 PM - 5:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4">
+            <div class="contact-card text-center">
+              <div class="contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <h4>Email Us</h4>
+              <p class="mb-3">Send us your queries and feedback</p>
+              <p><strong>info@travelmaster.com</strong></p>
+              <p><strong>support@travelmaster.com</strong></p>
+              <p><strong>bookings@travelmaster.com</strong></p>
+              <div class="office-hours">
+                <h5>Response Time</h5>
+                <p>
+                  We typically respond within 2-4 hours during business hours.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-12 mb-4">
+            <div class="contact-card text-center">
+              <div class="contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <h4>Visit Us</h4>
+              <p class="mb-3">Come to our office for personalized service</p>
+              <p><strong>Head Office:</strong></p>
+              <p>
+                Suite 402, Business Center<br />
+                Blue Area, Islamabad<br />
+                Pakistan 44000
+              </p>
+              <div class="office-hours">
+                <h5>Office Hours</h5>
+                <div class="hours-item">
+                  <span>Monday - Friday</span>
+                  <span>9:00 AM - 6:00 PM</span>
+                </div>
+                <div class="hours-item">
+                  <span>Saturday</span>
+                  <span>10:00 AM - 4:00 PM</span>
+                </div>
+                <div class="hours-item">
+                  <span>Sunday</span>
+                  <span>Closed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="contact">
+      <!-- Contact Form Section -->
+      <section class="container py-5">
+        <div class="row">
+          <div class="col-lg-8 mx-auto">
+            <div class="contact-form">
+              <h2 class="section-title text-center">Send us a Message</h2>
+              <form id="contactForm">
+                <div class="row">
+                  <div class="col-md-6">
+                    <label for="firstName" class="form-label"
+                      >First Name *</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="firstName"
+                      placeholder="Enter your first name"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="lastName" class="form-label">Last Name *</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="lastName"
+                      placeholder="Enter your last name"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-6">
+                    <label for="email" class="form-label"
+                      >Email Address *</label
+                    >
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="email"
+                      placeholder="Enter your email"
+                      required
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="phone"
+                      placeholder="Enter your phone number"
+                    />
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label for="subject" class="form-label">Subject *</label>
+                  <select class="form-control" id="subject" required>
+                    <option value="">Select a subject</option>
+                    <option value="booking">Booking Inquiry</option>
+                    <option value="packages">Travel Packages</option>
+                    <option value="hotels">Hotel Reservations</option>
+                    <option value="transport">Transportation</option>
+                    <option value="flights">Flight Bookings</option>
+                    <option value="support">Customer Support</option>
+                    <option value="feedback">Feedback</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label for="message" class="form-label">Message *</label>
+                  <textarea
+                    class="form-control"
+                    id="message"
+                    rows="6"
+                    placeholder="Tell us how we can help you..."
+                    required
+                  ></textarea>
+                </div>
+                <div class="mb-3 form-check">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="newsletter"
+                    style="margin-right: 10px"
+                  />
+                  <label
+                    class="form-check-label"
+                    for="newsletter"
+                    style="color: #adb5bd"
+                  >
+                    Subscribe to our newsletter for travel updates and special
+                    offers
+                  </label>
+                </div>
+                <div class="text-center">
+                  <button type="submit" class="custom-btn">Send Message</button>
+                </div>
+                <div class="success-message" id="successMessage">
+                  Thank you for your message! We'll get back to you within 24
+                  hours.
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Map Section -->
+      <section class="container py-5">
+        <div class="map-container">
+          <h2 class="section-title text-center">Find Our Location</h2>
+          <div class="map-placeholder">
+            <i class="fas fa-map-marked-alt me-3"></i>
+            Interactive Map Coming Soon
+          </div>
+          <div class="text-center mt-4">
+            <p>
+              Use the map above to find directions to our office, or click below
+              for Google Maps:
+            </p>
+            <a href="https://maps.google.com" target="_blank" class="custom-btn"
+              >Open in Google Maps</a
+            >
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="privacy">
+      <!-- FAQ Section -->
+      <section class="container py-5">
+        <h2 class="section-title text-center">Frequently Asked Questions</h2>
+        <div class="row">
+          <div class="col-lg-10 mx-auto">
+            <div class="accordion" id="faqAccordion">
+              <div
+                class="accordion-item"
+                style="background-color: #212529; border: 1px solid #90ee90"
+              >
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq1"
+                    style="
+                      background-color: #212529;
+                      color: #90ee90;
+                      border: none;
+                    "
+                  >
+                    How can I book a travel package?
+                  </button>
+                </h2>
+                <div
+                  id="faq1"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div
+                    class="accordion-body"
+                    style="background-color: #212529; color: white"
+                  >
+                    You can book a travel package by browsing our packages on
+                    the website, calling our booking hotline, or visiting our
+                    office. Our travel experts will help you customize the
+                    perfect package for your needs.
+                  </div>
+                </div>
+              </div>
+              <div
+                class="accordion-item"
+                style="background-color: #212529; border: 1px solid #90ee90"
+              >
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq2"
+                    style="
+                      background-color: #212529;
+                      color: #90ee90;
+                      border: none;
+                    "
+                  >
+                    What payment methods do you accept?
+                  </button>
+                </h2>
+                <div
+                  id="faq2"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div
+                    class="accordion-body"
+                    style="background-color: #212529; color: white"
+                  >
+                    We accept all major credit cards, bank transfers, and cash
+                    payments at our office. We also offer flexible payment plans
+                    for larger bookings.
+                  </div>
+                </div>
+              </div>
+              <div
+                class="accordion-item"
+                style="background-color: #212529; border: 1px solid #90ee90"
+              >
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq3"
+                    style="
+                      background-color: #212529;
+                      color: #90ee90;
+                      border: none;
+                    "
+                  >
+                    Can I cancel or modify my booking?
+                  </button>
+                </h2>
+                <div
+                  id="faq3"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div
+                    class="accordion-body"
+                    style="background-color: #212529; color: white"
+                  >
+                    Yes, you can cancel or modify your booking subject to our
+                    cancellation policy. Please contact us as soon as possible
+                    to discuss available options and any applicable fees.
+                  </div>
+                </div>
+              </div>
+              <div
+                class="accordion-item"
+                style="background-color: #212529; border: 1px solid #90ee90"
+              >
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#faq4"
+                    style="
+                      background-color: #212529;
+                      color: #90ee90;
+                      border: none;
+                    "
+                  >
+                    Do you provide travel insurance?
+                  </button>
+                </h2>
+                <div
+                  id="faq4"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#faqAccordion"
+                >
+                  <div
+                    class="accordion-body"
+                    style="background-color: #212529; color: white"
+                  >
+                    We highly recommend travel insurance and can help you
+                    arrange comprehensive coverage through our insurance
+                    partners. This includes medical coverage, trip cancellation,
+                    and lost luggage protection.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions Section -->
+      <section class="container py-5 text-center">
+        <div class="contact-card">
+          <h2 class="section-title">Need Immediate Assistance?</h2>
+          <p class="lead mb-4">
+            Our team is ready to help you with your travel needs
+          </p>
+          <div class="row justify-content-center">
+            <div class="col-md-3 mb-3">
+              <a href="tel:+923001234567" class="custom-btn w-100">Call Now</a>
+            </div>
+            <div class="col-md-3 mb-3">
+              <a href="mailto:info@travelmaster.com" class="custom-btn w-100"
+                >Email Us</a
+              >
+            </div>
+            <div class="col-md-3 mb-3">
+              <a href="travel.html" class="custom-btn w-100">Browse Packages</a>
+            </div>
+            <div class="col-md-3 mb-3">
+              <a href="about.html" class="custom-btn w-100">Learn More</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <footer class="footer pt-5 pb-3">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <h5>Quick Links</h5>
+            <ul class="list-unstyled">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#trips">Travel Trips</a></li>
+              <li><a href="#hotels">Hotels</a></li>
+              <li><a href="#flights">Flights</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-4 text-center text-md-center">
+            <a href="#top" class="logo-text">TRAVELSMARTER</a>
+            <p class="mb-0 mt-3">
+              &copy; 2023 Travel Master. All rights reserved.
+            </p>
+          </div>
+          <div class="col-md-4 mb-4 text-md-end">
+            <h5>Company</h5>
+            <ul class="list-unstyled">
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#contact">Contact us</a></li>
+              <li><a href="#privacy">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+        <hr />
+        <div class="row">
+          <div class="col-12 text-center">
+            <div class="social-icons">
+              <a href="#" class="text-dark mx-2"
+                ><i class="fab fa-facebook-f fa-lg"></i
+              ></a>
+              <a href="#" class="text-dark mx-2"
+                ><i class="fab fa-instagram fa-lg"></i
+              ></a>
+              <a href="#" class="text-dark mx-2"
+                ><i class="fab fa-twitter fa-lg"></i
+              ></a>
+              <a href="#" class="text-dark mx-2"
+                ><i class="fab fa-discord fa-lg"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="index.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
